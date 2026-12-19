@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>شات عهد الأصدقاء — رامي سامي 18 2000</title>
+  <style>
+    /* رامي سامي 18 2000 - التنسيقات العامة لـ شات عهد الأصدقاء */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #0f1117;
+      color: #f3f4f6;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* شاشة تسجيل الدخول الحقيقية */
+    .auth-overlay {
+      position: fixed;
+      inset: 0;
+      background: #0f1117;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 10000;
+      padding: 16px;
+    }
+
+    .auth-card {
+      background: #1a1f2e;
+      border: 1px solid #2b3245;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 390px;
+      padding: 24px 20px;
+      text-align: center;
+      color: #f3f4f6;
+      box-shadow: 0 16px 45px rgba(0, 0, 0, 0.6);
+    }
+
+    .auth-header h2 {
+      font-size: 22px;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .online-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #111827;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 14px;
+      margin-bottom: 20px;
+      color: #10b981;
+    }
+
+    .online-dot {
+      width: 10px;
+      height: 10px;
+      background: #10b981;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #10b981;
+    }
+
+    .auth-buttons,
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .auth-btn {
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      color: #fff;
+    }
+
+    .btn-google {
+      background: #1e3a8a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-guest { background: #ef6c57; }
+    .btn-member { background: #3b82f6; }
+
+    .auth-form input,
+    .auth-form select {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #374151;
+      background: #111827;
+      color: #fff;
+      font-size: 14px;
+      width: 100%;
+    }
+
+    .auth-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .auth-back {
+      background: transparent;
+      border: none;
+      color: #9ca3af;
+      cursor: pointer;
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    .auth-error {
+      color: #f87171;
+      font-size: 13px;
+      margin-top: 10px;
+      min-height: 18px;
+    }
+
+    .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      height: 100vh;
+      background: #181b24;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    /* شارة التأكيد الخضراء الموحدة ✓ */
+    .toast-check {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.92);
+      background: rgba(22, 163, 74, 0.96);
+      color: #ffffff;
+      padding: 14px 24px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 10050;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      max-width: 90%;
+      text-align: center;
+    }
+
+    .toast-check.show {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .toast-check .check-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: #16a34a;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    /* الشريط العلوي الرئيسي */
+    .top-header {
+      background: #253342;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      z-index: 30;
+    }
+
+    .top-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .hdr-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #f9fafb;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background 0.15s ease;
+    }
+
+    .hdr-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .admin-btn {
+      background: #d97706 !important;
+      color: #fff !important;
+    }
+
+    .spin-anim {
+      display: inline-block;
+      animation: spin360 0.7s linear infinite;
+    }
+
+    @keyframes spin360 {
+      to { transform: rotate(360deg); }
+    }
+
+    /* قائمة الثلاث شرطات ≡ */
+    .drawer-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      z-index: 60;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .side-menu {
+      width: 78%;
+      max-width: 320px;
+      height: 100%;
+      background: #17181c;
+      color: #f3f4f6;
+      overflow-y: auto;
+      border-left: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .current-room-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px;
+      background: #22252d;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .current-room-sub {
+      font-size: 11px;
+      color: #9ca3af;
+      margin-bottom: 3px;
+    }
+
+    .current-room-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: #ffd166;
+    }
+
+    .menu-row {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      color: #e5e7eb;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: right;
+    }
+
+    .menu-row:hover {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .menu-row-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .red-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ef4444;
+      display: inline-block;
+    }
+
+    /* شريط المايكات ومشغل الصوت */
+    .mics-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      padding: 8px 10px;
+      background: #202430;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .mic-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .mic-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid #3b82f6;
+      background: #1e3a8a;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .mic-btn.taken {
+      background: #16a34a;
+      border-color: #4ade80;
+    }
+
+    .mic-label {
+      font-size: 10px;
+      color: #cbd5e1;
+      max-width: 76px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .audio-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 12px;
+      background: #141720;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 12px;
+    }
+
+    .audio-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .audio-controls input[type="range"] {
+      width: 68px;
+      accent-color: #f97316;
+    }
+
+    .mini-pill-btn {
+      background: #f97316;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* منطقة الرسائل العامة */
+    .feed-area {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: radial-gradient(circle at top, #252b3b, #13161f);
+    }
+
+    .sys-card {
+      background: rgba(56, 189, 248, 0.12);
+      border-right: 3px solid #38bdf8;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .msg-row {
+      display: flex;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.28);
+      padding: 8px 10px;
+      border-radius: 10px;
+    }
+
+    .msg-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #374151;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .msg-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .msg-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: 3px;
+    }
+
+    .msg-author {
+      font-weight: 700;
+      color: #fbbf24;
+    }
+
+    .msg-time {
+      color: #9ca3af;
+      font-size: 11px;
+    }
+
+    .msg-txt {
+      font-size: 13px;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    /* شريط الإدخال والتنقل السفلي */
+    .input-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+      background: #1d212c;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .input-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      background: #11131a;
+      border: 1px solid #2e3548;
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+
+    .input-wrap input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .send-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: #3b82f6;
+      color: #fff;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .bottom-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: #253342;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .bnav-btn {
+      background: transparent;
+      border: none;
+      color: #cbd5e1;
+      padding: 7px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .bnav-btn.active {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* النوافذ المنبثقة والصفحات الداخلية */
+    .modal-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      flex-direction: column;
+      z-index: 80;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      background: #191c24;
+      color: #f3f4f6;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-sheet.card-mode {
+      height: auto;
+      max-height: 90%;
+      margin: auto;
+      border-radius: 14px;
+      max-width: 94%;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      background: #232834;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .sheet-title {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .close-x {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      width: 30px;
+      height: 30px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .sheet-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+    }
+
+    /* نافذة لوحة تحكم الإدارة */
+    .admin-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9990;
+      padding: 16px;
+    }
+
+    .admin-modal-content {
+      background: #1f2937;
+      color: #f9fafb;
+      width: 100%;
+      max-width: 400px;
+      border-radius: 12px;
+      padding: 16px;
+      border: 1px solid #374151;
+    }
+
+    .admin-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .admin-modal-body {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .admin-modal-body input {
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #374151;
+      background: #111827;
+      color: #fff;
+    }
+
+    #saveAdminSettingsBtn {
+      background: #10b981;
+      color: #fff;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* قائمة الرومات */
+    .rooms-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      background: #f5f6f8;
+      color: #111827;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .rooms-light-list {
+      background: #ffffff;
+      color: #1f2937;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .room-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-bottom: 1px solid #f0f2f5;
+      cursor: pointer;
+    }
+
+    .room-row.active {
+      background: #fde8ef;
+      border-right: 4px solid #ec4899;
+    }
+
+    .room-row-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .room-badge-wrap {
+      position: relative;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #eef2f6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .room-lock {
+      position: absolute;
+      bottom: -3px;
+      left: -3px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #f59e0b;
+      color: #fff;
+      font-size: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .room-title-txt {
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .room-count-badge {
+      background: #f3f4f6;
+      color: #374151;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dot-green { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; }
+    .dot-gray { width: 7px; height: 7px; border-radius: 50%; background: #9ca3af; }
+
+    /* الحوائط والمنشورات */
+    .add-post-btn {
+      background: #ea580c;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-bottom: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .post-card {
+      background: #222631;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .post-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    .post-author-wrap { display: flex; align-items: center; gap: 8px; }
+    .post-avatar { width: 36px; height: 36px; border-radius: 50%; background: #374151; display: flex; align-items: center; justify-content: center; }
+    .post-name { font-size: 13px; font-weight: 800; color: #fde68a; }
+    .post-date { font-size: 11px; color: #9ca3af; }
+    .post-media-box { background: #14171f; border-radius: 10px; padding: 10px; margin: 8px 0; font-size: 12px; color: #d1d5db; }
+    .poll-box { background: #181c26; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 10px; margin-top: 8px; }
+
+    .poll-opt-btn {
+      width: 100%;
+      background: #262c3a;
+      color: #f3f4f6;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 7px 10px;
+      margin-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .post-reactions { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.07); font-size: 12px; }
+    .react-group { display: flex; align-items: center; gap: 8px; }
+    .react-btn { background: rgba(255, 255, 255, 0.06); border: none; color: #f3f4f6; border-radius: 999px; padding: 4px 8px; font-size: 12px; cursor: pointer; }
+
+    .composer-box { background: #141214; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .composer-textarea { width: 100%; min-height: 110px; background: #1f1b20; color: #fff; border: 1px solid #352e37; border-radius: 10px; padding: 10px; font-size: 13px; resize: vertical; outline: none; }
+    .composer-toolbar { display: flex; align-items: center; justify-content: space-between; padding-top: 6px; }
+    .tool-icon-btn { background: rgba(255, 255, 255, 0.07); color: #f472b6; border: none; border-radius: 8px; padding: 6px 10px; font-size: 15px; cursor: pointer; }
+    .switch-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 4px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); font-size: 13px; }
+    .switch-toggle { width: 44px; height: 24px; border-radius: 999px; border: none; background: #22c55e; position: relative; cursor: pointer; }
+    .switch-toggle::after { content: ""; width: 18px; height: 18px; border-radius: 50%; background: #fff; position: absolute; top: 3px; left: 3px; transition: transform 0.2s ease; }
+    .switch-toggle.off { background: #4b5563; }
+    .switch-toggle.off::after { transform: translateX(20px); }
+
+    .profile-cover { height: 120px; background: linear-gradient(135deg, #2563eb, #9333ea); position: relative; padding: 10px; display: flex; justify-content: space-between; align-items: flex-start; }
+    .music-capsule { display: inline-flex; align-items: center; gap: 6px; background: rgba(0, 0, 0, 0.55); color: #fff; padding: 5px 10px; border-radius: 999px; font-size: 11px; }
+    .avatar-center-wrap { display: flex; flex-direction: column; align-items: center; margin-top: -36px; padding-bottom: 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+    .profile-avatar-big { width: 72px; height: 72px; border-radius: 50%; background: #374151; border: 3px solid #191c24; display: flex; align-items: center; justify-content: center; font-size: 28px; }
+    .xp-bar-track { width: 100%; height: 8px; background: #2d3343; border-radius: 999px; overflow: hidden; margin: 8px 0; }
+    .xp-bar-fill { height: 100%; width: 68%; background: #22c55e; }
+    .list-card { background: #222631; border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .action-ok { background: #16a34a; color: #fff; border: none; border-radius: 6px; padding: 5px 9px; cursor: pointer; font-weight: 700; }
+    .action-no { background: #dc2626; color: #fff; border: none; border-radius: 6px; padding: 5px 9px; cursor: pointer; font-weight: 700; }
+    .field-input { width: 100%; background: #141720; color: #fff; border: 1px solid #32394d; border-radius: 8px; padding: 8px 10px; font-size: 13px; margin-top: 6px; }
+    .primary-btn { background: #2563eb; color: #fff; border: none; border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: 700; cursor: pointer; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <!-- رامي سامي 18 2000 - شارة التأكيد الخضراء الموحدة ✓ -->
+  <div class="toast-check" id="toastCheck">
+    <span class="check-circle">✓</span>
+    <span id="toastCheckText">تم الحفظ</span>
+  </div>
+
+  <!-- واجهة تسجيل الدخول الحقيقية -->
+  <div id="authScreen" class="auth-overlay">
+    <div class="auth-card">
+      <div class="auth-header">
+        <h2 id="authSiteTitle">شات عهد الأصدقاء</h2>
+        <div class="online-badge">
+          <span class="online-dot"></span>
+          <span>المتواجدون الآن: <strong id="realOnlineCount">0</strong></span>
+        </div>
+      </div>
+
+      <div id="authMenu" class="auth-buttons">
+        <button id="btnGoogleLogin" class="auth-btn btn-google" type="button">
+          <span>G</span> الدخول بواسطة جوجل
+        </button>
+        <button id="btnShowGuest" class="auth-btn btn-guest" type="button">
+          دخول كضيف
+        </button>
+        <button id="btnShowMember" class="auth-btn btn-member" type="button">
+          دخول الأعضاء
+        </button>
+      </div>
+
+      <div id="guestForm" class="auth-form hidden">
+        <input id="guestName" type="text" placeholder="الاسم المستعار" maxlength="20" />
+        <div class="auth-row">
+          <select id="guestGender">
+            <option value="">تحديد الجنس</option>
+            <option value="ذكر">ذكر</option>
+            <option value="أنثى">أنثى</option>
+          </select>
+          <select id="guestAge">
+            <option value="">تحديد العمر</option>
+            <option value="18-24">18 - 24</option>
+            <option value="25-34">25 - 34</option>
+            <option value="35+">35+</option>
+          </select>
+        </div>
+        <button id="btnGuestSubmit" class="auth-btn btn-guest" type="button">دخول</button>
+        <button class="auth-back" type="button" data-back="menu">← رجوع</button>
+      </div>
+
+      <div id="memberForm" class="auth-form hidden">
+        <input id="memberEmail" type="email" placeholder="البريد الإلكتروني" />
+        <input id="memberPassword" type="password" placeholder="كلمة المرور" />
+        <button id="btnMemberSubmit" class="auth-btn btn-member" type="button">دخول</button>
+        <button class="auth-back" type="button" data-back="menu">← رجوع</button>
+      </div>
+
+      <p id="authError" class="auth-error"></p>
+    </div>
+  </div>
+
+  <!-- غلاف التطبيق (مخفي حتى نجاح المصادقة) -->
+  <div
+    class="app-shell hidden"
+    id="appShell_rami_sami_18_2000"
+    data-active-user=""
+    data-active-email=""
+    data-active-rank="guest"
+    data-full-permissions="false"
+  >
+    <!-- الشريط العلوي الرئيسي -->
+    <header class="top-header">
+      <div class="top-group">
+        <button type="button" class="hdr-btn" id="openMenuBtn" title="القائمة">☰</button>
+        <button type="button" class="hdr-btn" id="refreshSiteBtn" title="تحديث">
+          <span id="refreshIcon">↻</span>
+          <span>تحديث</span>
+        </button>
+        <button type="button" class="hdr-btn admin-btn hidden" id="adminPanelBtn">🛡 لوحة التحكم</button>
+        <button type="button" class="hdr-btn" id="topSeniorsBtn">👑 الكبار</button>
+        <button type="button" class="hdr-btn" id="topRichBtn">💎 الأثرياء</button>
+      </div>
+
+      <div class="top-group">
+        <button type="button" class="hdr-btn" id="openPmBtn" title="رسالة">✉</button>
+        <button type="button" class="hdr-btn" id="openFriendReqBtn" title="طلب صداقة">👤+</button>
+        <button type="button" class="hdr-btn" id="openNotifBtn" title="إشعار">🔔</button>
+        <button type="button" class="hdr-btn" id="openProfileBtn" title="الملف الشخصي">👤</button>
+      </div>
+    </header>
+
+    <!-- شريط المايكات -->
+    <section class="mics-strip" id="micsStrip">
+      <div class="mic-slot" data-mic="1"><button type="button" class="mic-btn">🎤</button><span class="mic-label">1 • فارغ</span></div>
+      <div class="mic-slot" data-mic="2"><button type="button" class="mic-btn">🎤</button><span class="mic-label">2 • فارغ</span></div>
+      <div class="mic-slot" data-mic="3"><button type="button" class="mic-btn">🎤</button><span class="mic-label">3 • فارغ</span></div>
+      <div class="mic-slot" data-mic="4"><button type="button" class="mic-btn">🎤</button><span class="mic-label">4 • فارغ</span></div>
+    </section>
+
+    <!-- مشغل الصوت -->
+    <section class="audio-bar" id="audioBar">
+      <div>
+        <strong id="audioTitle">راديو عهد الأصدقاء</strong>
+        <div style="font-size: 10px; color: #9ca3af;">رامي سامي 18 2000</div>
+      </div>
+      <div class="audio-controls">
+        <input type="range" id="audioVol" min="0" max="100" value="50" />
+        <button type="button" class="mini-pill-btn" id="audioToggleBtn">❚❚</button>
+        <button type="button" class="mini-pill-btn" id="audioHideBtn" style="background:#374151;">✕</button>
+      </div>
+    </section>
+
+    <!-- ساحة الرسائل العامة -->
+    <main class="feed-area" id="publicFeed">
+      <div class="sys-card">
+        <strong>رسائل النظام :</strong> أهلاً بكم في <strong>شات عهد الأصدقاء</strong> (رامي سامي 18 2000).
+      </div>
+      <div class="msg-row">
+        <div class="msg-avatar">𓃗</div>
+        <div class="msg-body">
+          <div class="msg-meta">
+            <span class="msg-author">عهد الأصدقاء</span>
+            <span class="msg-time">21:20</span>
+          </div>
+          <div class="msg-txt">مرحباً بالجميع في الغرفة، استمتعوا بوقتكم!</div>
+        </div>
+      </div>
+    </main>
+
+    <!-- شريط الإدخال -->
+    <div class="input-bar">
+      <button type="button" class="hdr-btn" id="quickAddBtn">+</button>
+      <button type="button" class="hdr-btn" id="quickMicBtn">🎙</button>
+      <div class="input-wrap">
+        <input type="text" id="publicMsgInput" placeholder="اكتب هنا..." autocomplete="off" />
+        <button type="button" class="hdr-btn" style="background:none;" id="quickEmojiBtn">☺</button>
+      </div>
+      <button type="button" class="send-btn" id="sendPublicMsgBtn">➤</button>
+    </div>
+
+    <!-- شريط التنقل السفلي -->
+    <nav class="bottom-nav">
+      <button type="button" class="bnav-btn active" data-bnav="rooms">🏠<span>الغرف</span></button>
+      <button type="button" class="bnav-btn" data-bnav="online">👥<span>المتواجدين</span></button>
+      <button type="button" class="bnav-btn" data-bnav="friends">👤+<span>الأصدقاء</span></button>
+      <button type="button" class="bnav-btn" data-bnav="options">⚙<span>الخيارات</span></button>
+    </nav>
+
+    <!-- قائمة الثلاث شرطات ≡ -->
+    <div class="drawer-backdrop" id="drawerBackdrop">
+      <aside class="side-menu" id="sideMenu">
+        <div class="current-room-banner">
+          <div>
+            <div class="current-room-sub">الغرفة الحالية</div>
+            <div class="current-room-name" id="menuCurrentRoomName">🇩🇿 غرفة | الجزائر</div>
+          </div>
+          <button type="button" class="close-x" id="closeMenuBtn">✕</button>
+        </div>
+        <div id="sideMenuItems"></div>
+      </aside>
+    </div>
+
+    <!-- نافذة النوافذ والصفحات الديناميكية -->
+    <div class="modal-overlay" id="mainModal">
+      <div class="modal-sheet" id="mainModalSheet">
+        <div class="sheet-header">
+          <span class="sheet-title" id="mainModalTitle">نافذة</span>
+          <button type="button" class="close-x" id="closeMainModal">✕</button>
+        </div>
+        <div class="sheet-body" id="mainModalBody" style="padding: 0; display: flex; flex-direction: column;"></div>
+      </div>
+    </div>
+
+    <!-- نافذة كتابة منشور جديد / خيارات المنشور -->
+    <div class="modal-overlay" id="composerModal">
+      <div class="modal-sheet card-mode" id="composerCard">
+        <div class="sheet-header">
+          <span class="sheet-title" id="composerTitle">كتابة منشور جديد</span>
+          <button type="button" class="close-x" id="closeComposerModal">✕</button>
+        </div>
+        <div id="composerContent"></div>
+      </div>
+    </div>
+
+    <!-- نافذة لوحة تحكم الإدارة -->
+    <div class="admin-modal hidden" id="adminModal">
+      <div class="admin-modal-content">
+        <div class="admin-modal-header">
+          <h3>لوحة تحكم الإدارة</h3>
+          <button id="closeAdminModal" class="close-x" type="button">✕</button>
+        </div>
+        <div class="admin-modal-body">
+          <label for="settingSiteName">اسم الشات:</label>
+          <input id="settingSiteName" type="text" placeholder="شات عهد الأصدقاء" />
+
+          <label for="settingWelcomeMsg">رسالة النظام / الترحيب:</label>
+          <input id="settingWelcomeMsg" type="text" placeholder="أهلاً بكم في شات عهد الأصدقاء" />
+
+          <label for="settingRadioUrl">رابط بث الراديو:</label>
+          <input id="settingRadioUrl" type="text" placeholder="https://..." />
+
+          <button id="saveAdminSettingsBtn" type="button">حفظ التغييرات</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // رامي سامي 18 2000 - النظام الكامل لـ شات عهد الأصدقاء
+    (function initFriendsEraApp_rami_sami_18_2000() {
+      const TOP_3_ADMIN_RANKS = ['dercteur', 'صاحب الموقع', 'master owner'];
+
+      function getUser() {
+        return window.__ACTIVE_SESSION__ || {
+          name: 'ضيف',
+          email: '',
+          rank: 'guest',
+          fullPermissions: false,
+          canPublishPublicWall: false,
+          level: 1,
+          xp: 0,
+          weeklyXp: 0,
+          monthlyXp: 0,
+          points: 0,
+          ruby: 0,
+          status: 'متصل الآن — شات عهد الأصدقاء',
+          musicPlaying: true
+        };
+      }
+
+      const state = {
+        project: 'رامي سامي 18 2000',
+        currentRoom: { id: 'algeria', name: 'غرفة | الجزائر', badge: '🇩🇿' },
+        pmExpanded: false,
+        pmLockedByOther: false,
+        notifications: [
+          { id: 1, icon: '🔔', text: 'تم تفعيل نظام المصادقة والحضور في شات عهد الأصدقاء', time: '21:10 • 17/12/2026' },
+          { id: 2, icon: '👑', text: 'تم تحديث قائمة الكبار والأثرياء', time: '20:45 • 17/12/2026' }
+        ],
+        friendRequests: [
+          { id: 101, name: 'أنفال' },
+          { id: 102, name: 'ريفن' }
+        ],
+        privateChats: [
+          {
+            id: 'pm_1',
+            peer: 'أنفال',
+            messages: [
+              { from: 'أنفال', text: 'أهلاً، كيفاش راهي الأمور؟', time: '21:05' }
+            ]
+          }
+        ],
+        activePmId: 'pm_1',
+        friendsPosts: [
+          {
+            id: 'fp_1',
+            author: 'ريفن',
+            date: '13:41 16/12',
+            text: 'أجمل لمة في حائط الأصدقاء ✨',
+            mediaNote: 'مرفق صورة من المعرض',
+            poll: null,
+            allowComments: true,
+            allowLikes: true,
+            commentsCount: 2,
+            reactions: { like: 12, dislike: 0, love: 7, laugh: 3 }
+          }
+        ],
+        publicWallPosts: [
+          {
+            id: 'pw_1',
+            author: 'الإدارة (dercteur)',
+            date: '14:00 17/12',
+            text: 'إعلان إداري رسمي: حائط النشر مخصص لأعلى 3 رتب فقط.',
+            mediaNote: '',
+            poll: {
+              question: 'ما رأيكم في التحديث الجديد؟',
+              options: [
+                { label: 'ممتاز جداً', votes: 18 },
+                { label: 'جيد ويحتاج إضافات', votes: 5 }
+              ]
+            },
+            allowComments: true,
+            allowLikes: true,
+            commentsCount: 4,
+            reactions: { like: 25, dislike: 0, love: 14, laugh: 2 }
+          }
+        ]
+      };
+
+      const roomsData = [
+        { id: 'algeria', name: 'غرفة | الجزائر', badge: '🇩🇿', locked: false },
+        { id: 'general', name: 'غرفة | العامة', badge: '🌐', locked: false },
+        { id: 'egypt', name: 'غرفة | مصر', badge: '🇪🇬', locked: false },
+        { id: 'syria', name: 'غرفة | سوريا', badge: '🇸🇾', locked: false },
+        { id: 'yemen', name: 'غرفة | اليمن', badge: '🇾🇪', locked: false },
+        { id: 'saudi', name: 'غرفة | السعودية', badge: '🇸🇦', locked: false },
+        { id: 'iraq', name: 'غرفة | العراق', badge: '🇮🇶', locked: false },
+        { id: 'palestine', name: 'غرفة | فلسطين', badge: '🇵🇸', locked: false },
+        { id: 'jordan', name: 'غرفة | الأردن', badge: '🇯🇴', locked: false },
+        { id: 'morocco', name: 'غرفة | المغرب', badge: '🇲🇦', locked: false },
+        { id: 'libya', name: 'غرفة | ليبيا', badge: '🇱🇾', locked: false },
+        { id: 'excitement', name: 'الاثـارة والمتـعة والـدلع', badge: '🔥', locked: false },
+        { id: 'oman', name: 'غرفة | عُمان', badge: '🇴🇲', locked: false },
+        { id: 'tunisia', name: 'غرفة | تونس', badge: '🇹🇳', locked: false },
+        { id: 'lebanon', name: 'غرفة | لبنان', badge: '🇱🇧', locked: false },
+        { id: 'kuwait', name: 'غرفة | الكويت', badge: '🇰🇼', locked: false },
+        { id: 'sudan', name: 'غرفة | السودان', badge: '🇸🇩', locked: false },
+        { id: 'uae', name: 'غرفة | الإمارات', badge: '🇦🇪', locked: false },
+        { id: 'muluk', name: '♚ الـمـلـوك والـولاء ♚', badge: '👑', locked: false },
+        { id: 'poetry', name: 'الشعر والأدب', badge: '🌐', locked: false },
+        { id: 'bahrain', name: 'غرفة | البحرين', badge: '🇧🇭', locked: false },
+        { id: 'english', name: 'Room | English', badge: '🇬🇧', locked: false },
+        { id: 'qatar', name: 'غرفة | قطر', badge: '🇶🇦', locked: false },
+        { id: 'songs', name: 'أغانى وسهر', badge: '🌐', locked: false },
+        { id: 'dar_noura', name: '‖ غـرفة 🕊️ دآر نـورة |', badge: '🕊️', locked: false },
+        { id: 'ahla_khawat', name: 'احلى خوات', badge: '🎀', locked: false },
+        { id: 'kitchen', name: 'المطبخ العربى', badge: '🌐', locked: false },
+        { id: 'islamic', name: 'غرفة | إسلاميات', badge: '📖', locked: false },
+        { id: 'shumoukh', name: '༺ ♡ الشـمـوخ ♡ ༻', badge: '🤍', locked: false },
+        { id: 'friends_era', name: '💕 عَهـد الأصدقاء 💕', badge: '💕', locked: true },
+        { id: 'admin_room', name: 'الإدارة', badge: '🌐', locked: true },
+        { id: 'working_room', name: 'Working Room', badge: '🌐', locked: true },
+        { id: 'mute_room', name: 'Mute Room', badge: '🔇', locked: true },
+        { id: 'self_ref', name: 'جلد الذات', badge: '🌐', locked: true }
+      ];
+
+      const menuItems = [
+        { id: 'rooms_list', label: 'قائمة الرومات', icon: '🏠', dot: false },
+        { id: 'friends_wall', label: 'حائط الأصدقاء', icon: '📰', dot: true },
+        { id: 'public_wall', label: 'حائط النشر', icon: '📌', dot: true },
+        { id: 'news', label: 'الأخبار', icon: '🗞', dot: true },
+        { id: 'vip_families', label: 'عائلات VIP', icon: '👥', dot: false },
+        { id: 'seniors_list', label: 'قائمة الكبار', icon: '👑', dot: false },
+        { id: 'rich_list', label: 'قائمة الأثرياء', icon: '💎', dot: false },
+        { id: 'tour_stars', label: 'نجوم الجولات', icon: '⭐', dot: false },
+        { id: 'bus_complete', label: 'اتوبيس كومبليت', icon: '💬', dot: false },
+        { id: 'top_supporters', label: 'كبار الداعمين', icon: '💠', dot: false },
+        { id: 'members_activity', label: 'تفاعل الاعضاء', icon: '👥', dot: false },
+        { id: 'admin_activity', label: 'تفاعل الادارة', icon: '🛡', dot: false },
+        { id: 'rooms_activity', label: 'تفاعل الرومات', icon: '🏠', dot: false },
+        { id: 'download_app', label: 'تحميل التطبيق', icon: '▶', dot: false },
+        { id: 'contest_points', label: 'ترتيب نقاط المسابقة', icon: '🏆', dot: false }
+      ];
+
+      function showSuccessCheck(message = 'تم الحفظ') {
+        const toast = document.getElementById('toastCheck');
+        const txt = document.getElementById('toastCheckText');
+        if (!toast || !txt) return;
+        txt.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(window.__checkTimer_r18_2000);
+        window.__checkTimer_r18_2000 = setTimeout(() => toast.classList.remove('show'), 2000);
+      }
+
+      function nowTime() {
+        return new Date().toLocaleTimeString('ar-DZ', { hour: '2-digit', minute: '2-digit', hour12: false });
+      }
+
+      function escapeHtml(s) {
+        const d = document.createElement('div');
+        d.textContent = s;
+        return d.innerHTML;
+      }
+
+      function getRoomCount(roomId) {
+        const map = window.__REAL_ONLINE_USERS__ || {};
+        return Object.values(map).filter((u) => u && u.roomId === roomId).length;
+      }
+
+      const mainModal = document.getElementById('mainModal');
+      const mainModalSheet = document.getElementById('mainModalSheet');
+      const mainModalTitle = document.getElementById('mainModalTitle');
+      const mainModalBody = document.getElementById('mainModalBody');
+
+      function openModal(title, renderFn, cardMode = false) {
+        mainModalTitle.textContent = title;
+        mainModalSheet.classList.toggle('card-mode', cardMode);
+        mainModalBody.innerHTML = '';
+        renderFn(mainModalBody);
+        mainModal.classList.add('open');
+      }
+
+      function closeModal() {
+        mainModal.classList.remove('open');
+      }
+
+      document.getElementById('closeMainModal').addEventListener('click', closeModal);
+
+      const drawerBackdrop = document.getElementById('drawerBackdrop');
+      const sideMenuItems = document.getElementById('sideMenuItems');
+
+      function renderSideMenu() {
+        document.getElementById('menuCurrentRoomName').textContent = `${state.currentRoom.badge} ${state.currentRoom.name}`;
+        sideMenuItems.innerHTML = '';
+        menuItems.forEach((item) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'menu-row';
+          btn.innerHTML = `<span class="menu-row-right"><span>${item.icon}</span><span>${item.label}</span></span>${item.dot ? '<span class="red-dot"></span>' : ''}`;
+          btn.addEventListener('click', () => {
+            drawerBackdrop.classList.remove('open');
+            handleMenuAction(item.id, item.label);
+          });
+          sideMenuItems.appendChild(btn);
+        });
+      }
+
+      document.getElementById('openMenuBtn').addEventListener('click', () => {
+        renderSideMenu();
+        drawerBackdrop.classList.add('open');
+      });
+      document.getElementById('closeMenuBtn').addEventListener('click', () => drawerBackdrop.classList.remove('open'));
+      drawerBackdrop.addEventListener('click', (e) => {
+        if (e.target === drawerBackdrop) drawerBackdrop.classList.remove('open');
+      });
+
+      document.getElementById('refreshSiteBtn').addEventListener('click', () => {
+        const ico = document.getElementById('refreshIcon');
+        ico.classList.add('spin-anim');
+        setTimeout(() => {
+          ico.classList.remove('spin-anim');
+          showSuccessCheck('تم التحديث');
+        }, 650);
+      });
+
+      function renderRoomsModal(container) {
+        const totalOnline = Object.keys(window.__REAL_ONLINE_USERS__ || {}).length;
+        container.innerHTML = `
+          <div class="rooms-top-meta">
+            <div><strong>الغرف</strong> <span style="font-size:12px;color:#4b5563;">متصل ${totalOnline}</span></div>
+            <button type="button" class="hdr-btn" style="background:#e5e7eb;color:#111;" id="toggleRoomSearch">🔍</button>
+          </div>
+          <div id="roomSearchWrap" style="display:none;padding:8px;background:#f9fafb;border-bottom:1px solid #e5e7eb;">
+            <input type="text" id="roomFilterInput" placeholder="ابحث عن غرفة..." style="width:100%;padding:7px 10px;border:1px solid #d1d5db;border-radius:8px;" />
+          </div>
+          <div class="rooms-light-list" id="roomsLightList"></div>
+        `;
+        const listEl = container.querySelector('#roomsLightList');
+        const toggleSearch = container.querySelector('#toggleRoomSearch');
+        const searchWrap = container.querySelector('#roomSearchWrap');
+        const filterInput = container.querySelector('#roomFilterInput');
+
+        function drawRows(q = '') {
+          const term = q.trim().toLowerCase();
+          listEl.innerHTML = '';
+          roomsData
+            .filter((r) => !term || r.name.toLowerCase().includes(term))
+            .forEach((r) => {
+              const count = getRoomCount(r.id);
+              const row = document.createElement('div');
+              row.className = `room-row ${state.currentRoom.id === r.id ? 'active' : ''}`;
+              row.innerHTML = `
+                <div class="room-row-left">
+                  <div class="room-badge-wrap"><span>${r.badge}</span>${r.locked ? '<span class="room-lock">🔒</span>' : ''}</div>
+                  <span class="room-title-txt">${r.name}</span>
+                </div>
+                <span class="room-count-badge"><span>${count}</span><span class="${count > 0 ? 'dot-green' : 'dot-gray'}"></span></span>
+              `;
+              row.addEventListener('click', () => {
+                const u = getUser();
+                if (r.locked && !u.fullPermissions) {
+                  alert(`الغرفة "${r.name}" مغلقة.`);
+                  return;
+                }
+                state.currentRoom = { id: r.id, name: r.name, badge: r.badge };
+                if (window.firebase && firebase.database && u.uid) {
+                  firebase.database().ref('onlineUsers/' + u.uid + '/roomId').set(r.id).catch(() => {});
+                }
+                closeModal();
+                showSuccessCheck('تم الدخول');
+              });
+              listEl.appendChild(row);
+            });
+        }
+
+        toggleSearch.addEventListener('click', () => {
+          const hidden = searchWrap.style.display === 'none';
+          searchWrap.style.display = hidden ? 'block' : 'none';
+          if (hidden) filterInput.focus();
+          else { filterInput.value = ''; drawRows(''); }
+        });
+        filterInput.addEventListener('input', (e) => drawRows(e.target.value));
+        drawRows('');
+      }
+
+      function canPublishPublicWall() {
+        const u = getUser();
+        return Boolean(u.canPublishPublicWall && TOP_3_ADMIN_RANKS.includes(u.rank));
+      }
+
+      function renderWallView(container, mode) {
+        const isPublicWall = mode === 'public_wall';
+        const posts = isPublicWall ? state.publicWallPosts : state.friendsPosts;
+        const allowedToAdd = isPublicWall ? canPublishPublicWall() : true;
+
+        container.style.padding = '12px';
+        container.innerHTML = `
+          ${allowedToAdd ? '<button type="button" class="add-post-btn" id="openNewPostBtn">إضافة ⊕</button>' : '<div class="sys-card" style="margin-bottom:10px;">حائط النشر خاص بالإدارة وينشر فيه أعلى 3 رتب فقط (dercteur، صاحب الموقع، master owner).</div>'}
+          <div id="wallPostsContainer"></div>
+        `;
+        const listBox = container.querySelector('#wallPostsContainer');
+        if (!posts.length) {
+          listBox.innerHTML = '<div class="sys-card">لا توجد منشورات حالياً.</div>';
+        } else {
+          posts.forEach((p) => {
+            const card = document.createElement('div');
+            card.className = 'post-card';
+            const pollHtml = p.poll
+              ? `<div class="poll-box"><div style="font-weight:700;font-size:13px;">📊 ${escapeHtml(p.poll.question)}</div>${p.poll.options.map((opt, idx) => `<button type="button" class="poll-opt-btn" data-pid="${p.id}" data-oidx="${idx}"><span>${escapeHtml(opt.label)}</span><span>${opt.votes} صوت</span></button>`).join('')}</div>`
+              : '';
+            const reactionsHtml = p.allowLikes
+              ? `<div class="react-group"><button type="button" class="react-btn" data-react="like" data-pid="${p.id}">👍 ${p.reactions.like}</button><button type="button" class="react-btn" data-react="dislike" data-pid="${p.id}">👎 ${p.reactions.dislike}</button><button type="button" class="react-btn" data-react="love" data-pid="${p.id}">❤️ ${p.reactions.love}</button><button type="button" class="react-btn" data-react="laugh" data-pid="${p.id}">😂 ${p.reactions.laugh}</button></div>`
+              : '<span style="color:#9ca3af;font-size:11px;">الإعجابات معطلة</span>';
+            const commentsHtml = p.allowComments ? `<span>💬 ${p.commentsCount}</span>` : '<span style="color:#9ca3af;font-size:11px;">التعليقات مغلقة</span>';
+
+            card.innerHTML = `
+              <div class="post-top"><div class="post-author-wrap"><div class="post-avatar">𓃗</div><div><div class="post-name">${escapeHtml(p.author)}</div><div class="post-date">${escapeHtml(p.date)}</div></div></div><button type="button" class="hdr-btn">...</button></div>
+              <div class="msg-txt">${escapeHtml(p.text)}</div>
+              ${p.mediaNote ? `<div class="post-media-box">${escapeHtml(p.mediaNote)}</div>` : ''}
+              ${pollHtml}
+              <div class="post-reactions">${commentsHtml}${reactionsHtml}</div>
+            `;
+            card.querySelectorAll('.react-btn').forEach((rb) => {
+              rb.addEventListener('click', () => {
+                p.reactions[rb.dataset.react] += 1;
+                renderWallView(container, mode);
+              });
+            });
+            card.querySelectorAll('.poll-opt-btn').forEach((pb) => {
+              pb.addEventListener('click', () => {
+                p.poll.options[Number(pb.dataset.oidx)].votes += 1;
+                showSuccessCheck('تم التصويت');
+                renderWallView(container, mode);
+              });
+            });
+            listBox.appendChild(card);
+          });
+        }
+        const addBtn = container.querySelector('#openNewPostBtn');
+        if (addBtn) addBtn.addEventListener('click', () => openComposerModal(mode, () => renderWallView(container, mode)));
+      }
+
+      const composerModal = document.getElementById('composerModal');
+      const composerContent = document.getElementById('composerContent');
+      const composerTitle = document.getElementById('composerTitle');
+      document.getElementById('closeComposerModal').addEventListener('click', () => composerModal.classList.remove('open'));
+
+      function openComposerModal(wallMode, onDone) {
+        composerTitle.textContent = 'كتابة منشور جديد';
+        let attachedMedia = '';
+        let allowComments = true;
+        let allowLikes = true;
+        let pollActive = false;
+        let pollOptions = ['', ''];
+        const emojis = ['😂', '❤️', '👍', '👎', '🔥', '✨', '😍', '😢', '😎', '👏'];
+
+        function renderComposer() {
+          composerContent.innerHTML = `
+            <div class="composer-box">
+              <textarea class="composer-textarea" id="postTextArea" placeholder="اكتب هنا..."></textarea>
+              ${attachedMedia ? `<div class="post-media-box">${escapeHtml(attachedMedia)}</div>` : ''}
+              <div id="pollBuilderArea" style="display:${pollActive ? 'block' : 'none'};" class="poll-box">
+                <div style="display:flex;justify-content:space-between;align-items:center;"><strong>استطلاع</strong><button type="button" class="close-x" id="removePollBtn" style="width:24px;height:24px;font-size:12px;">✕</button></div>
+                <input type="text" class="field-input" id="pollQuestionInput" placeholder="سؤال الاستطلاع" />
+                <div id="pollOptionsList"></div>
+                ${pollOptions.length < 6 ? '<button type="button" class="primary-btn" id="addPollOptBtn">+ إضافة خيار</button>' : ''}
+              </div>
+              <div id="emojiBarArea" style="display:none;flex-wrap:wrap;gap:6px;background:#1f1b20;padding:8px;border-radius:8px;">${emojis.map((em) => `<button type="button" class="react-btn em-pick">${em}</button>`).join('')}</div>
+              <div class="composer-toolbar">
+                <div style="display:flex;gap:6px;">
+                  <button type="button" class="tool-icon-btn" id="publishPostBtn">➤</button>
+                  <button type="button" class="tool-icon-btn" id="attachMediaBtn">📎</button>
+                  <button type="button" class="tool-icon-btn" id="togglePollBtn">📊</button>
+                  <button type="button" class="tool-icon-btn" id="toggleEmojiBtn">☺</button>
+                </div>
+                <button type="button" class="tool-icon-btn" id="openPostSettingsBtn">⚙</button>
+              </div>
+            </div>
+          `;
+          const ta = composerContent.querySelector('#postTextArea');
+          const optsList = composerContent.querySelector('#pollOptionsList');
+          if (pollActive && optsList) {
+            optsList.innerHTML = '';
+            pollOptions.forEach((val, idx) => {
+              const inp = document.createElement('input');
+              inp.type = 'text';
+              inp.className = 'field-input';
+              inp.placeholder = `الخيار ${idx + 1}`;
+              inp.value = val;
+              inp.addEventListener('input', (e) => { pollOptions[idx] = e.target.value; });
+              optsList.appendChild(inp);
+            });
+          }
+          composerContent.querySelector('#attachMediaBtn').addEventListener('click', () => { attachedMedia = 'وسائط مختارة (صورة / فيديو)'; renderComposer(); });
+          composerContent.querySelector('#togglePollBtn').addEventListener('click', () => { pollActive = !pollActive; renderComposer(); });
+          composerContent.querySelector('#removePollBtn')?.addEventListener('click', () => { pollActive = false; renderComposer(); });
+          composerContent.querySelector('#addPollOptBtn')?.addEventListener('click', () => { if (pollOptions.length < 6) { pollOptions.push(''); renderComposer(); } });
+          const emojiBar = composerContent.querySelector('#emojiBarArea');
+          composerContent.querySelector('#toggleEmojiBtn').addEventListener('click', () => { emojiBar.style.display = emojiBar.style.display === 'none' ? 'flex' : 'none'; });
+          composerContent.querySelectorAll('.em-pick').forEach((eb) => eb.addEventListener('click', () => { ta.value += eb.textContent; ta.focus(); }));
+          composerContent.querySelector('#openPostSettingsBtn').addEventListener('click', () => {
+            composerTitle.textContent = 'خيارات المنشور';
+            composerContent.innerHTML = `
+              <div class="composer-box">
+                <div class="switch-row"><span>تعليقات المنشور</span><button type="button" class="switch-toggle ${allowComments ? '' : 'off'}" id="swComments"></button></div>
+                <div class="switch-row"><span>إعجابات المنشور</span><button type="button" class="switch-toggle ${allowLikes ? '' : 'off'}" id="swLikes"></button></div>
+                <button type="button" class="primary-btn" id="backToComposerBtn">رجوع</button>
+              </div>
+            `;
+            composerContent.querySelector('#swComments').addEventListener('click', (e) => { allowComments = !allowComments; e.target.classList.toggle('off', !allowComments); });
+            composerContent.querySelector('#swLikes').addEventListener('click', (e) => { allowLikes = !allowLikes; e.target.classList.toggle('off', !allowLikes); });
+            composerContent.querySelector('#backToComposerBtn').addEventListener('click', () => { composerTitle.textContent = 'كتابة منشور جديد'; renderComposer(); });
+          });
+          composerContent.querySelector('#publishPostBtn').addEventListener('click', () => {
+            const u = getUser();
+            const textVal = ta.value.trim();
+            let pollObj = null;
+            if (pollActive) {
+              const qVal = (composerContent.querySelector('#pollQuestionInput')?.value || '').trim();
+              const cleanOpts = pollOptions.map((o) => o.trim()).filter(Boolean);
+              if (qVal && cleanOpts.length >= 2) pollObj = { question: qVal, options: cleanOpts.map((label) => ({ label, votes: 0 })) };
+            }
+            if (!textVal && !attachedMedia && !pollObj) return;
+            const newPost = { id: 'p_' + Date.now(), author: u.name, date: nowTime() + ' • اليوم', text: textVal, mediaNote: attachedMedia, poll: pollObj, allowComments, allowLikes, commentsCount: 0, reactions: { like: 0, dislike: 0, love: 0, laugh: 0 } };
+            if (wallMode === 'public_wall') state.publicWallPosts.unshift(newPost);
+            else state.friendsPosts.unshift(newPost);
+            composerModal.classList.remove('open');
+            showSuccessCheck('تم النشر');
+            if (typeof onDone === 'function') onDone();
+          });
+        }
+        renderComposer();
+        composerModal.classList.add('open');
+      }
+
+      function renderProfileModal(container) {
+        const u = getUser();
+        container.style.padding = '0';
+        container.innerHTML = `
+          <div class="profile-cover"><div class="music-capsule"><span>🎵 موسيقى</span></div></div>
+          <div class="avatar-center-wrap">
+            <div class="profile-avatar-big">𓃗</div>
+            <div style="margin-top:6px;font-weight:800;">${escapeHtml(u.name)}</div>
+            <div style="font-size:12px;color:#9ca3af;">${escapeHtml(u.email || 'جلسة ضيف')}</div>
+            <div style="font-size:12px;color:#fbbf24;margin-top:2px;">الرتبة: ${escapeHtml(u.rank)} • المستوى ${u.level}</div>
+          </div>
+          <div style="padding:12px;">
+            <label style="font-size:12px;color:#cbd5e1;">الحالة</label>
+            <input type="text" class="field-input" id="profStatusInput" value="${escapeHtml(u.status)}" />
+            <button type="button" class="primary-btn" id="saveProfBtn">حفظ</button>
+            <button type="button" class="action-no" id="logoutBtn" style="margin-top:10px;width:100%;">تسجيل الخروج</button>
+          </div>
+        `;
+        container.querySelector('#saveProfBtn').addEventListener('click', () => {
+          u.status = container.querySelector('#profStatusInput').value.trim() || u.status;
+          showSuccessCheck('تم الحفظ');
+        });
+        container.querySelector('#logoutBtn').addEventListener('click', () => {
+          closeModal();
+          if (typeof window.authPresenceSignOut === 'function') window.authPresenceSignOut();
+        });
+      }
+
+      function renderNotificationsModal(container) {
+        container.style.padding = '12px';
+        container.innerHTML = state.notifications.map((n) => `<div class="list-card"><div><div style="font-size:13px;">${n.icon} ${escapeHtml(n.text)}</div><div style="font-size:11px;color:#9ca3af;">${escapeHtml(n.time)}</div></div><button type="button" class="action-no del-notif" data-id="${n.id}">🗑</button></div>`).join('');
+        container.querySelectorAll('.del-notif').forEach((b) => b.addEventListener('click', () => {
+          state.notifications = state.notifications.filter((x) => x.id !== Number(b.dataset.id));
+          renderNotificationsModal(container);
+        }));
+      }
+
+      function renderFriendRequestsModal(container) {
+        container.style.padding = '12px';
+        container.innerHTML = state.friendRequests.map((r) => `<div class="list-card"><strong>${escapeHtml(r.name)}</strong><div style="display:flex;gap:6px;"><button type="button" class="action-ok req-ok" data-id="${r.id}">✓</button><button type="button" class="action-no req-no" data-id="${r.id}">✕</button></div></div>`).join('');
+        container.querySelectorAll('.req-ok,.req-no').forEach((b) => b.addEventListener('click', () => {
+          state.friendRequests = state.friendRequests.filter((x) => x.id !== Number(b.dataset.id));
+          showSuccessCheck('تم التحديث');
+          renderFriendRequestsModal(container);
+        }));
+      }
+
+      function renderPmModal(container) {
+        const u = getUser();
+        container.style.padding = '12px';
+        const chat = state.privateChats.find((c) => c.id === state.activePmId) || state.privateChats[0];
+        container.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><strong>${escapeHtml(chat.peer)}</strong><button type="button" class="action-no" id="pmClearBtn">حذف</button></div>
+          <div style="max-height:240px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;margin-bottom:8px;">${chat.messages.map((m) => `<div class="list-card" style="flex-direction:column;align-items:flex-start;"><span style="font-size:11px;color:#9ca3af;">${escapeHtml(m.from)} • ${escapeHtml(m.time)}</span><span style="font-size:13px;">${escapeHtml(m.text)}</span></div>`).join('')}</div>
+          <div style="display:flex;gap:6px;"><input type="text" class="field-input" id="pmInput" style="margin-top:0;" placeholder="اكتب رسالة خاصة..." /><button type="button" class="send-btn" id="pmSendBtn">➤</button></div>
+        `;
+        container.querySelector('#pmClearBtn').addEventListener('click', () => { chat.messages = []; renderPmModal(container); });
+        container.querySelector('#pmSendBtn').addEventListener('click', () => {
+          const inp = container.querySelector('#pmInput');
+          if (!inp.value.trim()) return;
+          chat.messages.push({ from: u.name, text: inp.value.trim(), time: nowTime() });
+          inp.value = '';
+          renderPmModal(container);
+        });
+      }
+
+      function renderLeaderboardModal(container, type) {
+        container.style.padding = '12px';
+        if (type === 'seniors') {
+          container.innerHTML = [
+            { name: 'الإدارة', rank: 'dercteur' },
+            { name: 'صاحب الإدارة', rank: 'صاحب الموقع' },
+            { name: 'ريفن', rank: 'master owner' }
+          ].map((s, i) => `<div class="list-card"><span>#${i + 1} ${escapeHtml(s.name)}</span><strong>${escapeHtml(s.rank)}</strong></div>`).join('');
+        } else {
+          container.innerHTML = [
+            { name: 'أنفال', points: 8400, ruby: 310 },
+            { name: 'ريفن', points: 7120, ruby: 265 }
+          ].map((r, i) => `<div class="list-card"><span>#${i + 1} ${escapeHtml(r.name)}</span><span style="font-size:12px;color:#fbbf24;">نقاط: ${r.points} | روبي: ${r.ruby}</span></div>`).join('');
+        }
+      }
+
+      function handleMenuAction(id, label) {
+        if (id === 'rooms_list') openModal('الغرف', renderRoomsModal);
+        else if (id === 'friends_wall') openModal('حائط الأصدقاء', (b) => renderWallView(b, 'friends_wall'));
+        else if (id === 'public_wall') openModal('حائط النشر', (b) => renderWallView(b, 'public_wall'));
+        else if (id === 'seniors_list') openModal('قائمة الكبار', (b) => renderLeaderboardModal(b, 'seniors'));
+        else if (id === 'rich_list') openModal('قائمة الأثرياء', (b) => renderLeaderboardModal(b, 'rich'));
+        else openModal(label, (b) => { b.style.padding = '14px'; b.innerHTML = `<div class="sys-card">قسم <strong>${escapeHtml(label)}</strong> ضمن شات عهد الأصدقاء.</div>`; });
+      }
+
+      document.getElementById('topSeniorsBtn').addEventListener('click', () => openModal('قائمة الكبار', (b) => renderLeaderboardModal(b, 'seniors')));
+      document.getElementById('topRichBtn').addEventListener('click', () => openModal('قائمة الأثرياء', (b) => renderLeaderboardModal(b, 'rich')));
+      document.getElementById('openProfileBtn').addEventListener('click', () => openModal('الملف الشخصي', renderProfileModal));
+      document.getElementById('openNotifBtn').addEventListener('click', () => openModal('الإشعارات', renderNotificationsModal));
+      document.getElementById('openFriendReqBtn').addEventListener('click', () => openModal('طلبات الصداقة', renderFriendRequestsModal));
+      document.getElementById('openPmBtn').addEventListener('click', () => openModal('الرسائل الخاصة', renderPmModal));
+
+      document.querySelectorAll('.bnav-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.bnav-btn').forEach((x) => x.classList.remove('active'));
+          btn.classList.add('active');
+          const tab = btn.dataset.bnav;
+          if (tab === 'rooms') openModal('الغرف', renderRoomsModal);
+          else if (tab === 'friends') openModal('طلبات الصداقة', renderFriendRequestsModal);
+          else if (tab === 'options') openModal('الملف الشخصي', renderProfileModal);
+          else openModal('المتواجدين', (b) => {
+            b.style.padding = '14px';
+            const list = Object.values(window.__REAL_ONLINE_USERS__ || {});
+            b.innerHTML = list.length ? list.map((x) => `<div class="list-card"><span>${escapeHtml(x.name || 'مستخدم')}</span><span>${escapeHtml(x.rank || 'member')}</span></div>`).join('') : '<div class="sys-card">لا يوجد متواجدون حالياً.</div>';
+          });
+        });
+      });
+
+      const publicFeed = document.getElementById('publicFeed');
+      const publicMsgInput = document.getElementById('publicMsgInput');
+
+      function sendPublicMessage() {
+        const u = getUser();
+        const txt = publicMsgInput.value.trim();
+        if (!txt) return;
+        const row = document.createElement('div');
+        row.className = 'msg-row';
+        row.innerHTML = `<div class="msg-avatar">𓃗</div><div class="msg-body"><div class="msg-meta"><span class="msg-author">${escapeHtml(u.name)}</span><span class="msg-time">${nowTime()}</span></div><div class="msg-txt">${escapeHtml(txt)}</div></div>`;
+        publicFeed.appendChild(row);
+        publicFeed.scrollTop = publicFeed.scrollHeight;
+        publicMsgInput.value = '';
+      }
+
+      document.getElementById('sendPublicMsgBtn').addEventListener('click', sendPublicMessage);
+      publicMsgInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); sendPublicMessage(); } });
+
+      document.querySelectorAll('.mic-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const u = getUser();
+          const slot = btn.closest('.mic-slot');
+          const lbl = slot.querySelector('.mic-label');
+          const num = slot.dataset.mic;
+          const willTake = !btn.classList.contains('taken');
+          document.querySelectorAll('.mic-btn').forEach((other) => {
+            other.classList.remove('taken');
+            const oSlot = other.closest('.mic-slot');
+            oSlot.querySelector('.mic-label').textContent = `${oSlot.dataset.mic} • فارغ`;
+          });
+          if (willTake) { btn.classList.add('taken'); lbl.textContent = `${num} • ${u.name}`; }
+        });
+      });
+
+      const audioToggleBtn = document.getElementById('audioToggleBtn');
+      audioToggleBtn.addEventListener('click', () => {
+        const u = getUser();
+        u.musicPlaying = !u.musicPlaying;
+        audioToggleBtn.textContent = u.musicPlaying ? '❚❚' : '▶';
+      });
+      document.getElementById('audioHideBtn').addEventListener('click', () => { document.getElementById('audioBar').style.display = 'none'; });
+    })();
+  </script>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="auth-presence.js"></script>
+</body>
+</html>
